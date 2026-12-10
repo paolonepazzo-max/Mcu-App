@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a0006">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Doomsday">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2307090d'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%23f2b632' stroke-width='10'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%239ff3ff'/%3E%3C/svg%3E">
+<title>Road to Doomsday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: spettacolare, da armatura appena uscita dal laboratorio
+   IDEA: il pannello HUD di un'armatura hi-tech: ogni film è un modulo da attivare
+   PICTURE: un nucleo d'energia circolare che si carica con i film visti
+   COLOUR and TYPE: rosso hot-rod metallico, oro, bianco-ciano luminoso su notte; Chakra Petch + Work Sans
+   LAYOUT: hero con nucleo grande, poi saghe, fasi e moduli in colonna */
+:root{color-scheme:dark;--bg:#07090d;--panel:#11141b;--ink:#f2f4f8;--mute:#9aa3b2;--red:#b3001b;--red2:#e0263d;--gold:#f2b632;--gold2:#ffd76a;--glow:#9ff3ff;--line:#252a35}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(rgba(159,243,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(159,243,255,.035) 1px,transparent 1px);background-size:32px 32px}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,14px,env(safe-area-inset-right)) 0 max(4vw,14px,env(safe-area-inset-left))}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+h1,h2,.t,.hud{font-family:"Chakra Petch",sans-serif;font-weight:700;line-height:1.05}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;padding:calc(clamp(28px,5vw,60px) + env(safe-area-inset-top)) 0 34px;background:radial-gradient(120% 90% at 80% 10%,#5a0010 0,#2a0008 45%,transparent 75%),linear-gradient(160deg,#1a0006,#07090d 70%);border-bottom:2px solid var(--gold)}
+.hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);pointer-events:none}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px;align-items:center;position:relative;z-index:1}
+.tag{font-family:"Chakra Petch",sans-serif;font-size:13px;color:var(--gold2);letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px var(--glow);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.hero h1{font-size:clamp(44px,9vw,84px);margin:8px 0 10px;background:linear-gradient(180deg,#fff 0,#ffd76a 55%,#c98a12 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(242,182,50,.25))}
+.hero p{margin:0;max-width:52ch;color:#e6d9dc}
+.next{margin-top:22px;border:1px solid rgba(242,182,50,.5);background:rgba(7,9,13,.6);backdrop-filter:blur(4px);padding:14px 16px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.next .hud{font-size:13px;color:var(--gold)}
+.next b{display:block;font-family:"Chakra Petch",sans-serif;font-size:24px;margin:2px 0;color:#fff}
+.next span{font-size:14px;color:var(--mute)}
+.core{position:relative;aspect-ratio:1;width:100%;max-width:300px;justify-self:center}
+.core svg{width:100%;height:100%;overflow:visible}
+.core .ctr{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.core .pc{font-family:"Chakra Petch",sans-serif;font-size:clamp(40px,8vw,60px);font-weight:700;color:#fff;text-shadow:0 0 18px var(--glow)}
+.core .sub{font-size:13px;color:var(--glow);font-family:"Chakra Petch",sans-serif}
+.core.pulse svg{animation:pulse .7s ease}
+@keyframes pulse{40%{transform:scale(1.05);filter:brightness(1.6)}}
+.spin{transform-origin:150px 150px;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:640px){
+  .hero{padding-bottom:22px}
+  .hgrid{grid-template-columns:minmax(0,1fr) 128px;gap:14px}
+  .hero h1{font-size:clamp(34px,10.5vw,46px);margin:6px 0 0}
+  .hero p,.hero .next{display:none}
+  .core{max-width:128px}
+  .core .pc{font-size:26px}.core .sub{font-size:10px}
+  .tag{font-size:11px}
+}
+</style>
+<header class="hero">
+  <div class="wrap hgrid">
+    <div>
+      <div class="tag">Sistema attivo · protocollo Doomsday</div>
+      <h1>Road to Doomsday</h1>
+      <p>39 film Marvel in ordine di uscita, fino ad <strong>Avengers: Doomsday</strong>. Per ognuno: le scene durante e dopo i titoli di coda. Zero spoiler.</p>
+      <div class="next" id="next"></div>
+    </div>
+    <div class="core" id="core">
+      <svg viewBox="0 0 300 300" aria-hidden="true">
+        <defs>
+          <radialGradient id="cg"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#bff8ff"/><stop offset="1" stop-color="#1aa7c4" stop-opacity="0"/></radialGradient>
+          <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd76a"/><stop offset="1" stop-color="#e0263d"/></linearGradient>
+          <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <circle cx="150" cy="150" r="146" fill="#0b0e14" stroke="#3a2a10" stroke-width="2"/>
+        <g class="spin"><circle cx="150" cy="150" r="136" fill="none" stroke="rgba(242,182,50,.35)" stroke-width="2" stroke-dasharray="2 10"/></g>
+        <circle cx="150" cy="150" r="118" fill="none" stroke="#1b2029" stroke-width="16"/>
+        <circle id="arc" cx="150" cy="150" r="118" fill="none" stroke="url(#rg)" stroke-width="16" stroke-linecap="round" transform="rotate(-90 150 150)" stroke-dasharray="741.4" stroke-dashoffset="741.4" filter="url(#gl)" style="transition:stroke-dashoffset .8s ease"/>
+        <g id="segs"></g>
+        <circle id="glo" cx="150" cy="150" r="88" fill="url(#cg)" opacity=".35" style="transition:opacity .8s"/>
+        <circle cx="150" cy="150" r="66" fill="none" stroke="rgba(159,243,255,.5)" stroke-width="1.5"/>
+      </svg>
+      <div class="ctr"><div class="pc" id="pc">0%</div><div class="sub" id="cnt">0 / 39 film</div></div>
+    </div>
+  </div>
+</header>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:20px 0 6px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
+.btn{font:700 15px "Chakra Petch",sans-serif;min-height:44px;padding:0 18px;border:1px solid var(--gold);background:transparent;color:var(--gold2);cursor:pointer;border-radius:4px}
+.btn[aria-pressed=true]{background:var(--gold);color:#140c00}
+.btn:focus-visible,.chk:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+</style>
+<div class="wrap">
+  <div class="tools">
+    <div class="leg"><span>🎬 Durante = a metà titoli</span><span>⏭ Dopo = alla fine di tutti i titoli</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="hide" aria-pressed="false">Nascondi i visti</button>
+      <button class="btn" id="reset">Azzera</button>
+    </div>
+  </div>
+</div>
+
+<style>
+.list{list-style:none;margin:0;padding:6px 0 40px;display:grid;gap:12px}
+.saga{margin:46px 0 0;padding:30px 22px;text-align:center;position:relative;background:linear-gradient(135deg,#7a0014,#b3001b 45%,#5e000f);border:1px solid var(--gold);clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,26px 100%,0 calc(100% - 26px));box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.saga:first-child{margin-top:12px}
+.saga::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.18) 45%,transparent 60%);pointer-events:none}
+.saga .k{font-family:"Chakra Petch",sans-serif;color:var(--gold2);font-size:14px}
+.saga h2{font-size:clamp(32px,7.5vw,56px);margin:6px 0 10px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.saga p{margin:0 auto;max-width:52ch;font-size:15px;color:#ffe6ea}
+.ph{margin:24px 0 2px;padding:18px 20px;border-left:4px solid var(--c);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 26%,transparent),transparent 80%);position:relative;overflow:hidden}
+.ph .big{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:110px;line-height:1;color:var(--c);opacity:.22;pointer-events:none}
+.ph .k{font-family:"Chakra Petch",sans-serif;font-size:13px;color:var(--mute)}
+.ph h2{font-size:clamp(26px,5.5vw,36px);margin:2px 0 6px}
+.ph p{margin:0;max-width:56ch;font-size:15px;color:#cfd5df}
+.pp{display:flex;align-items:center;gap:10px;margin-top:12px;font:700 13px "Chakra Petch",sans-serif;color:var(--gold2)}
+.pp .bar{flex:1;max-width:260px;height:6px;background:#1b2029;overflow:hidden}
+.pp .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--glow));box-shadow:0 0 10px var(--glow)}
+.tk{display:grid;grid-template-columns:minmax(0,1fr) 170px;background:linear-gradient(180deg,#151922,#0f1218);border:1px solid var(--line);position:relative;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));transition:border-color .2s,opacity .2s}
+.tk:hover{border-color:rgba(242,182,50,.6)}
+.tk.done{border-color:rgba(159,243,255,.35)}
+.tk.done .lbl,.tk.done .num,.tk.done .stub{opacity:.6}
+.body{flex:1;display:flex;flex-direction:column}
+.stars{display:flex;align-items:center;gap:2px;margin-top:8px}
+.stars span{font:700 12px "Chakra Petch",sans-serif;color:var(--mute);margin-right:6px}
+.star{appearance:none;background:none;border:0;padding:0;width:34px;height:34px;display:grid;place-items:center;font-size:24px;line-height:1;color:#3a4150;cursor:pointer;transition:transform .15s,color .15s,text-shadow .15s}
+.star.on{color:var(--gold2);text-shadow:0 0 10px rgba(242,182,50,.7)}
+.star:active{transform:scale(1.25)}
+.star:focus-visible{outline:2px solid var(--glow);outline-offset:1px}
+.rank{margin:0 0 28px;padding:18px 20px;border:1px solid rgba(242,182,50,.5);background:linear-gradient(135deg,rgba(179,0,27,.25),rgba(7,9,13,.6));clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.rank .hud{font-size:13px;color:var(--gold)}
+.rank h2{font-size:26px;margin:4px 0 10px}
+.rank ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.rank li{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.rank li b{font-family:"Chakra Petch",sans-serif;color:var(--gold2);white-space:nowrap}
+.tk.done .t::after{content:"Visto";font:700 11px "Chakra Petch",sans-serif;color:var(--glow);border:1px solid var(--glow);padding:1px 6px;margin-left:8px;vertical-align:4px}
+.main{display:flex;gap:14px;align-items:flex-start;padding:15px 16px}
+.num{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:26px;color:var(--gold);min-width:2ch;text-align:right;line-height:1.1;flex:none}
+.t{font-size:21px;margin:0}
+.meta{font-size:14px;color:var(--mute);margin-top:2px}
+.tip{font-size:14px;font-weight:600;margin-top:6px;color:#e9edf3}
+.stub{border-left:1px dashed #333a48;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:8px;background:rgba(0,0,0,.25)}
+.sc{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;white-space:nowrap}
+.sc b{font-family:"Chakra Petch",sans-serif;font-size:18px;min-width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold2);background:rgba(242,182,50,.08)}
+.sc.zero{color:var(--mute)}.sc.zero b{border-color:#333a48;color:var(--mute);background:transparent}
+.chk{appearance:none;flex:none;width:32px;height:32px;border:2px solid var(--gold);border-radius:50%;margin:1px 0 0;cursor:pointer;display:grid;place-items:center;background:transparent;transition:box-shadow .2s}
+.chk:hover{box-shadow:0 0 12px rgba(242,182,50,.5)}
+.chk:checked{border-color:var(--glow);background:radial-gradient(circle,#fff 0,#bff8ff 30%,#1aa7c4 70%);box-shadow:0 0 14px var(--glow)}
+.lbl{cursor:pointer;flex:1}
+.final{border:1px solid var(--gold);box-shadow:0 0 0 1px rgba(242,182,50,.3),0 0 30px -6px rgba(224,38,61,.6)}
+.final .main{background:linear-gradient(90deg,rgba(179,0,27,.35),transparent)}
+.final .t{font-size:26px;color:var(--gold2)}
+.badge{display:inline-block;background:var(--red2);color:#fff;font:700 12px "Chakra Petch",sans-serif;padding:2px 8px;margin-left:8px;vertical-align:4px}
+@media(max-width:560px){.tk{grid-template-columns:1fr}.stub{border-left:0;border-top:1px dashed #333a48;flex-direction:row;flex-wrap:wrap;gap:8px 20px}.t{font-size:19px}.ph .big{font-size:80px}}
+.foot{font-size:14px;color:var(--mute);padding:0 0 48px}
+.dock{display:none}
+@media(max-width:640px){
+  .tools{padding-top:14px}.leg{font-size:13px}
+  .btn{flex:1}
+  .tools>div:last-child{width:100%}
+  .main{padding:13px 12px;gap:10px}.num{font-size:20px}
+  .foot{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+  .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;gap:10px;align-items:center;padding:10px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:rgba(10,12,17,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(242,182,50,.5)}
+  .dock .go{flex:1;text-align:left;background:none;border:0;color:var(--ink);padding:4px 0;min-height:44px;cursor:pointer}
+  .dock .go small{display:block;font:700 11px "Chakra Petch",sans-serif;color:var(--gold)}
+  .dock .go b{display:block;font:700 16px/1.2 "Chakra Petch",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dock .ok{flex:none;min-height:48px;padding:0 16px;border:0;font:700 15px "Chakra Petch",sans-serif;color:#081014;background:radial-gradient(circle at 30% 30%,#fff,#9ff3ff 45%,#1aa7c4);box-shadow:0 0 16px rgba(159,243,255,.5);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));cursor:pointer}
+  .dock .ok:disabled{opacity:.4}
+  .flash{animation:flash 1.2s ease}
+}
+@keyframes flash{0%,60%{border-color:var(--glow);box-shadow:0 0 24px rgba(159,243,255,.5)}}
+</style>
+<div class="wrap">
+  <ol class="list" id="list"></ol>
+  <div class="dock" id="dock"><button class="go" id="dgo"><small id="dk"></small><b id="dt"></b></button><button class="ok" id="dok">Visto ✓</button></div>
+  <section class="rank" id="rank" hidden></section>
+  <p class="foot">Spunte e voti restano salvati su questo telefono. Per Doomsday il numero di scene si saprà all'uscita in sala (16 dicembre 2026 in Italia).</p>
+</div>
+
+<script>
+{
+const D=[
+["Iron Man",2008,1,0,1],
+["L'incredibile Hulk",2008,1,0,0],
+["Iron Man 2",2010,1,0,1],
+["Thor",2011,1,0,1],
+["Captain America: Il primo Vendicatore",2011,1,0,1],
+["The Avengers",2012,1,1,1],
+["Iron Man 3",2013,2,0,1],
+["Thor: The Dark World",2013,2,1,1],
+["Captain America: The Winter Soldier",2014,2,1,1],
+["Guardiani della Galassia",2014,2,0,1],
+["Avengers: Age of Ultron",2015,2,1,0],
+["Ant-Man",2015,2,1,1],
+["Captain America: Civil War",2016,3,1,1],
+["Doctor Strange",2016,3,1,1],
+["Guardiani della Galassia Vol. 2",2017,3,4,1],
+["Spider-Man: Homecoming",2017,3,1,1],
+["Thor: Ragnarok",2017,3,1,1],
+["Black Panther",2018,3,1,1],
+["Avengers: Infinity War",2018,3,0,1],
+["Ant-Man and the Wasp",2018,3,1,1],
+["Captain Marvel",2019,3,1,1],
+["Avengers: Endgame",2019,3,0,0,"Nessuna scena, ma ascolta il suono alla fine dei titoli"],
+["Spider-Man: Far From Home",2019,3,1,1],
+["Black Widow",2021,4,0,1],
+["Shang-Chi e la leggenda dei Dieci Anelli",2021,4,1,1],
+["Eternals",2021,4,1,1],
+["Spider-Man: No Way Home",2021,4,1,1],
+["Doctor Strange nel Multiverso della Follia",2022,4,1,1],
+["Thor: Love and Thunder",2022,4,1,1],
+["Black Panther: Wakanda Forever",2022,4,1,0],
+["Ant-Man and the Wasp: Quantumania",2023,5,1,1],
+["Guardiani della Galassia Vol. 3",2023,5,1,1],
+["The Marvels",2023,5,1,0],
+["Deadpool & Wolverine",2024,5,1,1,"A metà titoli c'è un montaggio-tributo, poi una scena alla fine"],
+["Captain America: Brave New World",2025,5,1,0],
+["Thunderbolts*",2025,5,1,1],
+["I Fantastici Quattro: Gli inizi",2025,6,1,1],
+["Spider-Man: Brand New Day",2026,6,0,1],
+["Avengers: Doomsday",2026,6,null,null]
+];
+const P={
+1:["2008 – 2012","#e0263d","Un genio in armatura, un dio caduto dal cielo, un soldato fuori dal suo tempo. Ognuno per conto suo… finché qualcuno decide di riunirli."],
+2:["2013 – 2015","#f2b632","Dopo la prima grande battaglia niente è più come prima. Si combatte sulla Terra, tra i mondi e fino ai confini della galassia."],
+3:["2016 – 2019","#9ff3ff","Amici l'uno contro l'altro, nuovi eroi in arrivo e una minaccia annunciata da anni. È il gran finale della Saga dell'Infinito."],
+4:["2021 – 2022","#e0263d","Volti nuovi raccolgono il testimone, mentre si aprono porte verso altre realtà."],
+5:["2023 – 2025","#f2b632","Il Multiverso si allarga e la posta in gioco sale. Entrano in scena squadre che nessuno si aspettava."],
+6:["2025 – 2026","#9ff3ff","Una famiglia da un'altra Terra, il ritorno di Spider-Man… e poi Doomsday."]
+};
+const S={1:["La Saga dell'Infinito","Fasi 1 – 3 · 2008 – 2019","Il primo grande racconto Marvel: dalla nascita degli eroi fino a uno dei finali più epici della storia del cinema."],
+4:["La Saga del Multiverso","Fasi 4 – 6 · 2021 – 2026","Nuovi eroi, realtà parallele e una minaccia che attraversa i mondi. La strada che porta dritta a Doomsday."]};
+const K="rtd-watched-v2",KR="rtd-ratings-v1";
+let seen={},rate={},hide=false,nextI=-1;
+try{seen=JSON.parse(localStorage.getItem(K)||"null")||{}}catch(e){}
+try{rate=JSON.parse(localStorage.getItem(KR)||"null")||{}}catch(e){}
+// chiede al browser di non cancellare mai questi dati
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+const st=n=>"★".repeat(n)+"☆".repeat(5-n);
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(seen))}catch(e){}};
+const saveR=()=>{try{localStorage.setItem(KR,JSON.stringify(rate))}catch(e){}};
+const stars=i=>{const t=D[i][0],r=rate[t]||0;return `<div class="stars" role="group" aria-label="Il tuo voto"><span>${r?"Voto":"Dai un voto"}</span>${[1,2,3,4,5].map(v=>`<button type="button" class="star${v<=r?" on":""}" data-i="${i}" data-v="${v}" aria-label="${v} stell${v>1?"e":"a"}" aria-pressed="${v===r}">★</button>`).join("")}</div>`};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tip=d=>{if(d[5])return d[5];const m=d[3],e=d[4];return m===null?"Al cinema dal 16 dicembre 2026":m===0&&e===0?"Nessuna scena: puoi alzarti":e>0?"Resta fino alla fine dei titoli":"Resta per la scena a metà titoli, poi puoi andare"};
+const sc=(n,l)=>`<div class="sc${n===0?" zero":""}"><span>${l}</span><b>${n===null?"?":n}</b></div>`;
+const segs=document.getElementById("segs");
+segs.innerHTML=D.map((_,i)=>{const a=(i/D.length)*Math.PI*2-Math.PI/2,r1=96,r2=104;return `<line x1="${150+r1*Math.cos(a)}" y1="${150+r1*Math.sin(a)}" x2="${150+r2*Math.cos(a)}" y2="${150+r2*Math.sin(a)}" stroke-width="3" stroke-linecap="round"/>`}).join("");
+const list=document.getElementById("list"),core=document.getElementById("core");
+function render(){
+  let html="",sg0=0,ph0=0;
+  D.forEach((d,i)=>{
+    const [t,y,ph]=d,done=!!seen[t],last=i===D.length-1,sg=ph<=3?1:4;
+    if(sg!==sg0){sg0=sg;const n=D.filter(x=>(x[2]<=3?1:4)===sg).length;html+=`<li class="saga"><div class="k">${S[sg][1]} · ${n} film</div><h2>${S[sg][0]}</h2><p>${S[sg][2]}</p></li>`}
+    if(ph!==ph0){ph0=ph;const it=D.filter(x=>x[2]===ph),tot=it.length,v=it.filter(x=>seen[x[0]]).length;
+      html+=`<li class="ph" style="--c:${P[ph][1]}"><span class="big" aria-hidden="true">0${ph}</span><div class="k">${P[ph][0]} · ${tot} film</div><h2>Fase ${ph}</h2><p>${P[ph][2]}</p><div class="pp"><div class="bar"><i style="width:${v/tot*100}%"></i></div><span>${v===tot?"Fase completata ✓":v+" / "+tot+" visti"}</span></div></li>`}
+    if(hide&&done)return;
+    html+=`<li class="tk${done?" done":""}${last?" final":""}">
+      <div class="main"><input type="checkbox" class="chk" id="f${i}" data-i="${i}" ${done?"checked":""} aria-label="Visto: ${esc(t)}">
+        <span class="num" aria-hidden="true">${String(i+1).padStart(2,"0")}</span>
+        <div class="body"><label class="lbl" for="f${i}"><h2 class="t">${esc(t)}${last?'<span class="badge">Finale</span>':""}</h2>
+        <div class="meta">${y}</div><div class="tip">${esc(tip(d))}</div></label>${done?stars(i):""}</div></div>
+      <div class="stub">${sc(d[3],"🎬 Durante")}${sc(d[4],"⏭ Dopo")}</div></li>`;
+  });
+  list.innerHTML=html;
+  const rk=D.filter(d=>seen[d[0]]&&rate[d[0]]).sort((a,b)=>rate[b[0]]-rate[a[0]]||D.indexOf(a)-D.indexOf(b)).slice(0,5),re=document.getElementById("rank");
+  re.hidden=!rk.length;
+  re.innerHTML=rk.length?`<div class="hud">Classifica personale</div><h2>I film più amati</h2><ol>${rk.map((d,j)=>`<li><span>${j+1}. ${esc(d[0])}</span><b>${st(rate[d[0]])}</b></li>`).join("")}</ol>`:"";
+  const n=D.filter(d=>seen[d[0]]).length,f=n/D.length;
+  document.getElementById("arc").style.strokeDashoffset=741.4*(1-f);
+  document.getElementById("glo").style.opacity=.35+f*.65;
+  document.getElementById("pc").textContent=Math.round(f*100)+"%";
+  document.getElementById("cnt").textContent=`${n} / ${D.length} film`;
+  [...segs.children].forEach((l,i)=>l.setAttribute("stroke",seen[D[i][0]]?"#9ff3ff":"#2a303c"));
+  const ni=D.findIndex(d=>!seen[d[0]]),nx=document.getElementById("next");
+  nextI=ni;
+  document.getElementById("dk").textContent=ni<0?"Missione compiuta":`Prossima missione · ${String(ni+1).padStart(2,"0")} di ${D.length}`;
+  document.getElementById("dt").textContent=ni<0?"Pronti per Doomsday!":D[ni][0];
+  document.getElementById("dok").disabled=ni<0;
+  nx.innerHTML=ni<0?`<div class="hud">Missione compiuta</div><b>Nucleo al 100%</b><span>Pronti per Doomsday.</span>`:`<div class="hud">Prossima missione · ${String(ni+1).padStart(2,"0")}</div><b>${esc(D[ni][0])}</b><span>${esc(tip(D[ni]))}</span>`;
+}
+const pulse=()=>{core.classList.remove("pulse");void core.offsetWidth;core.classList.add("pulse")};
+list.addEventListener("click",ev=>{const s=ev.target.closest(".star");if(!s)return;const t=D[s.dataset.i][0],v=+s.dataset.v;if(rate[t]===v)delete rate[t];else rate[t]=v;saveR();render();const nb=document.querySelector(`.star[data-i="${s.dataset.i}"][data-v="${v}"]`);if(nb)nb.focus()});
+list.addEventListener("change",ev=>{const c=ev.target.closest(".chk");if(!c)return;const t=D[c.dataset.i][0];if(c.checked){seen[t]=1;pulse()}else delete seen[t];save();render()});
+document.getElementById("dok").addEventListener("click",()=>{if(nextI<0)return;seen[D[nextI][0]]=1;pulse();save();render()});
+document.getElementById("dgo").addEventListener("click",()=>{if(nextI<0)return;const el=document.getElementById("f"+nextI);if(!el)return;const card=el.closest(".tk");card.scrollIntoView({behavior:"smooth",block:"center"});card.classList.remove("flash");void card.offsetWidth;card.classList.add("flash")});
+const hb=document.getElementById("hide");
+hb.addEventListener("click",()=>{hide=!hide;hb.setAttribute("aria-pressed",hide);hb.textContent=hide?"Mostra tutti":"Nascondi i visti";render()});
+const rb=document.getElementById("reset");let arm=false,tm;
+rb.addEventListener("click",()=>{if(!arm){arm=true;rb.textContent="Sicuro? Tocca ancora";tm=setTimeout(()=>{arm=false;rb.textContent="Azzera"},3000);return}clearTimeout(tm);arm=false;rb.textContent="Azzera";seen={};save();render()});
+render();
+}
+</script>
+</body>
+</html>
