@@ -174,10 +174,13 @@ h1,h2,.t,.hud{font-family:var(--display);font-weight:700;line-height:1.05}
 .btn.mn[aria-expanded=true]{background:var(--gold);color:var(--onbtn)}
 .themes span{margin-right:4px}
 .themes button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border:1px solid var(--line);border-radius:999px;background:var(--card1);color:var(--ink);font:600 14px "Work Sans",system-ui,sans-serif;cursor:pointer}
+.themes #upd{padding:0 16px 0 12px;color:var(--gold2)}
+.themes #upd b{font-weight:600}
+.themes #upd:disabled{opacity:.6}
 .themes button i{width:22px;height:22px;border-radius:50%;flex:none}
 .themes button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
 .themes button:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
-@media(max-width:640px){.themes span{display:none}.themes button{flex:1;justify-content:center;padding:0 8px;white-space:nowrap}}
+@media(max-width:640px){.themes span{display:none}.themes button{flex:1;justify-content:center;padding:0 8px;white-space:nowrap}.themes #upd{flex:1 0 100%}}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:20px 0 6px}
 .leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
 .btn{font:700 15px var(--display);min-height:44px;padding:0 18px;border:1px solid var(--gold);background:transparent;color:var(--gold2);cursor:pointer;border-radius:4px}
@@ -191,14 +194,15 @@ h1,h2,.t,.hud{font-family:var(--display);font-weight:700;line-height:1.05}
       <button class="btn" id="pick" aria-haspopup="dialog">Scegli le serie</button>
       <button class="btn" id="hide" aria-pressed="false">Nascondi i visti</button>
       <button class="btn" id="reset">Azzera</button>
-      <button class="btn mn" id="menu" aria-expanded="false" aria-controls="themes" aria-label="Menu: scegli il tema"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button class="btn mn" id="menu" aria-expanded="false" aria-controls="themes" aria-label="Menu: tema e aggiornamento"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>
   </div>
-  <div class="themes" id="themes" role="group" aria-label="Tema" hidden>
+  <div class="themes" id="themes" role="group" aria-label="Menu" hidden>
     <span>Tema</span>
     <button type="button" data-t="iron"><i style="background:linear-gradient(135deg,#b3001b 50%,#f2b632 50%)"></i>Iron Man</button>
     <button type="button" data-t="thor"><i style="background:linear-gradient(135deg,#2c4d86 50%,#dfe9f8 50%)"></i>Thor</button>
     <button type="button" data-t="groot"><i style="background:linear-gradient(135deg,#c08a5a 50%,#a9d86e 50%)"></i>Groot</button>
+    <button type="button" id="upd"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.500 10a6.500 6.500 0 1 1-2-4.700M16.500 2.500v3.500H13"/></svg><b>Aggiorna app</b></button>
   </div>
 </div>
 
@@ -527,10 +531,16 @@ document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!$("themes").hidd
 const paint=()=>{
   if(theme==="iron")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=theme;
   document.querySelector("meta[name=theme-color]").content=TH[theme].bar;$("tag").textContent=TH[theme].tag;
-  document.querySelectorAll("#themes button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===theme));
+  document.querySelectorAll("#themes [data-t]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===theme));
   drawSegs(shown());
 };
-$("themes").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;theme=b.dataset.t;try{localStorage.setItem(KT,theme)}catch(e){}paint()});
+$("themes").addEventListener("click",ev=>{const b=ev.target.closest("[data-t]");if(!b)return;theme=b.dataset.t;try{localStorage.setItem(KT,theme)}catch(e){}paint()});
+// Aggiorna: riscarica la pagina saltando la cache del browser, poi la riapre. Visti, voti e tema restano in localStorage
+$("upd").addEventListener("click",async()=>{
+  const b=$("upd"),t=b.querySelector("b");b.disabled=true;t.textContent="Aggiorno…";
+  try{const x=await fetch(location.pathname,{cache:"reload"});if(!x.ok)throw 0;location.reload()}
+  catch(e){b.disabled=false;t.textContent="Sei offline? Riprova"}
+});
 label();render();paint();
 }
 </script>
