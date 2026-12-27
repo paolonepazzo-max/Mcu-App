@@ -12,7 +12,7 @@
 <title>Road to Doomsday</title>
 <script>
 // applica subito il tema salvato, prima di disegnare la pagina
-try{const t=localStorage.getItem("rtd-theme-v1");if(t==="thor"||t==="groot"){document.documentElement.dataset.theme=t;document.querySelector("meta[name=theme-color]").content={thor:"#101d38",groot:"#22330f"}[t]}}catch(e){}
+try{const t=localStorage.getItem("rtd-theme-v1");if(t==="thor"||t==="groot"){document.documentElement.dataset.theme=t;document.querySelector("meta[name=theme-color]").content={thor:"#101d38",groot:"#5d8a4a"}[t]}}catch(e){}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Cinzel:wght@700&family=Grandstander:wght@700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -42,21 +42,40 @@ try{const t=localStorage.getItem("rtd-theme-v1");if(t==="thor"||t==="groot"){doc
   --saga:linear-gradient(90deg,#a3162d 0 12px,transparent 12px),linear-gradient(135deg,#1a2f58,#2c4d86 45%,#142444);--sagap:#dde8f9;
   --tex:repeating-linear-gradient(105deg,rgba(150,190,255,.035) 0 1px,transparent 1px 22px);--texs:auto;
   --p1:#6fb6ff;--p2:#e0566b;--p3:#a9bbd6}
-/* GROOT: corteccia, anelli del legno, foglie nuove, spore luminose; niente angoli tagliati */
-:root[data-theme=groot]{--bg:#15100a;--panel:#221910;--ink:#f7f1e3;--mute:#b8a88c;--red:#7a3f16;--red2:#b9521c;--gold:#93c24c;--gold2:#cbe788;--glow:#ffd98a;--line:#3f3020;
-  --display:"Grandstander",sans-serif;--card1:#2a1f13;--card2:#20170d;--dash:#554129;--track:#33271a;--off:#5d4a32;--seg:#4a3925;--soft:#e0d4bd;--dockbg:rgba(28,20,12,.94);
-  --orb1:#ffeec2;--orb2:#d99a2b;--onorb:#241703;--onbtn:#16210a;
-  --hero:radial-gradient(100% 110% at 82% 0,#4f7324 0,#2f4a17 42%,transparent 80%),linear-gradient(165deg,#22330f,#15100a 78%);
-  --herotex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400' fill='none' stroke='%23d9efa0' stroke-width='1.6' opacity='.2'%3E%3Cpath d='M36 410C28 352 62 318 108 322S178 366 170 412'/%3E%3Cpath d='M4 410C-6 330 48 284 112 290S212 350 204 412'/%3E%3Cpath d='M-30 410C-40 306 36 248 118 256S250 336 240 412'/%3E%3Cpath d='M-64 410C-76 280 24 212 122 220S290 320 278 412'/%3E%3Cpath d='M-100 410C-112 252 12 174 128 184S332 304 318 412'/%3E%3C/svg%3E") 0 100%/cover no-repeat;
-  --herop:#e9e6cd;--h1:linear-gradient(180deg,#fbffe9 0,#cbe788 55%,#7ba636 100%);
-  --saga:repeating-radial-gradient(120% 160% at 12% 120%,transparent 0 15px,rgba(255,226,170,.09) 15px 17px),linear-gradient(135deg,#57391d,#7b5430 50%,#432b15);--sagap:#fbeed6;
-  --tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='240' fill='none' stroke='%23e7c48f' stroke-opacity='.05'%3E%3Cpath d='M20 0C34 60 6 120 20 240M56 0C44 80 72 150 56 240M96 0C108 50 82 90 96 120S108 200 96 240M136 0C126 70 148 160 136 240'/%3E%3C/svg%3E");--texs:160px 240px;
-  --p1:#93c24c;--p2:#ffb95e;--p3:#d98a5a}
+/* GROOT: versione cute. Bosco morbido al tramonto, germoglio in vaso, foglie, margherite, tutto tondo */
+:root[data-theme=groot]{--bg:#1f2a1c;--panel:#2c3a26;--ink:#fffaf0;--mute:#c3cdb0;--red:#8a4b2a;--red2:#e2725b;--gold:#a9d86e;--gold2:#dcf5a8;--glow:#ffc2cf;--line:#4a5d3e;
+  --display:"Grandstander",sans-serif;--card1:#35462d;--card2:#2b3a25;--dash:#5d7350;--track:#1c2719;--off:#6b7f5c;--seg:#4d6140;--soft:#e8ecd6;--dockbg:rgba(38,52,33,.95);
+  --orb1:#ffe3e8;--orb2:#f590a8;--onorb:#4a1626;--onbtn:#1d2b10;
+  --hero:radial-gradient(70% 90% at 84% 6%,#ffd9a0 0,rgba(245,170,140,.55) 34%,transparent 72%),linear-gradient(170deg,#5d8a4a,#3a5a33 60%,#2a3d25);
+  --herotex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200' preserveAspectRatio='none'%3E%3Cpath fill='%23304a2a' opacity='.6' d='M0 120C90 60 170 70 260 118S450 150 600 84V200H0Z'/%3E%3Cpath fill='%2324361f' opacity='.75' d='M0 158C120 118 220 140 330 162S510 176 600 138V200H0Z'/%3E%3C/svg%3E") 50% 100%/100% 62% no-repeat;
+  --herop:#fdf6e3;--h1:linear-gradient(180deg,#fff 0,#f3ffd6 60%,#c9ee92 100%);
+  --saga:radial-gradient(circle at 92% 12%,rgba(255,255,255,.16) 0 34px,transparent 35px),radial-gradient(circle at 6% 96%,rgba(255,255,255,.12) 0 52px,transparent 53px),linear-gradient(135deg,#8f5b3a,#a96f47 55%,#83502f);--sagap:#fff3df;
+  --tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' fill='%23dcf5a8' fill-opacity='.05'%3E%3Cpath d='M30 52C14 40 16 20 30 8 44 20 46 40 30 52Z'/%3E%3Cpath transform='rotate(50 128 112)' d='M128 134C112 122 114 102 128 90 142 102 144 122 128 134Z'/%3E%3Ccircle cx='120' cy='34' r='5'/%3E%3Ccircle cx='46' cy='130' r='7'/%3E%3C/svg%3E");--texs:180px 180px;
+  --p1:#a9d86e;--p2:#ffc56e;--p3:#ffa9b8}
 :root[data-theme=groot] :is(.next,.saga,.tk,.rank,.ok){clip-path:none!important}
-:root[data-theme=groot] :is(.next,.tk,.rank){border-radius:20px;overflow:hidden}
-:root[data-theme=groot] .saga{border-radius:34px 34px 34px 8px}
-:root[data-theme=groot] .ph{border-radius:0 20px 20px 0}
-:root[data-theme=groot] :is(.btn,.ok,.badge,.pp .bar,.sc b){border-radius:14px}
+:root[data-theme=groot] :is(.next,.tk,.rank){border-radius:26px;overflow:hidden}
+:root[data-theme=groot] .tk{border-width:2px}
+:root[data-theme=groot] .saga{border:0;border-radius:40px}
+:root[data-theme=groot] .saga::before{display:none}
+:root[data-theme=groot] .ph{border-left:0;border-radius:26px;background:color-mix(in srgb,var(--c) 20%,var(--card2))}
+:root[data-theme=groot] :is(.btn,.ok,.badge,.pp .bar,.sc b,.num.tv,.dlg,.tk.done .t::after){border-radius:999px}
+:root[data-theme=groot] .dlg{border-radius:28px}
+:root[data-theme=groot] .hero{border-bottom:0}
+:root[data-theme=groot] .hero h1{filter:drop-shadow(0 3px 0 rgba(30,48,24,.55))}
+:root[data-theme=groot] .hero .tag{color:#fff}
+/* spunta = margherita */
+:root[data-theme=groot] .chk:checked{border-color:transparent;box-shadow:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23fff6f2'%3E%3Cellipse id='a' cx='20' cy='9' rx='6' ry='9'/%3E%3Cellipse cx='20' cy='9' rx='6' ry='9' transform='rotate(60 20 20)'/%3E%3Cellipse cx='20' cy='9' rx='6' ry='9' transform='rotate(120 20 20)'/%3E%3Cellipse cx='20' cy='9' rx='6' ry='9' transform='rotate(180 20 20)'/%3E%3Cellipse cx='20' cy='9' rx='6' ry='9' transform='rotate(240 20 20)'/%3E%3Cellipse cx='20' cy='9' rx='6' ry='9' transform='rotate(300 20 20)'/%3E%3C/g%3E%3Ccircle cx='20' cy='20' r='7' fill='%23ffc24d'/%3E%3C/svg%3E") center/118% no-repeat}
+/* il germoglio in vaso: oscilla, sbatte gli occhi e saltella quando segni un titolo */
+.bud{display:none}
+:root[data-theme=groot] .bud{display:block;position:absolute;left:-12%;bottom:-8%;width:40%;height:auto;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.bud .sway{transform-origin:60px 112px;animation:sway 3.6s ease-in-out infinite}
+.bud .eyes{transform-origin:60px 60px;animation:wink 4.8s infinite}
+.bud .arm{transform-origin:78px 92px;animation:wave 1.8s ease-in-out infinite}
+.core.pulse .bud{animation:hop .7s ease}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes wink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+@keyframes hop{35%{transform:translateY(-14%) scale(1.06,.98)}65%{transform:translateY(0) scale(.97,1.03)}}
 :root[data-theme=thor] :is(.hero h1,.saga h2,.ph h2){letter-spacing:-.01em}
 :root[data-theme=thor] .t{font-size:19px;line-height:1.2}
 :root[data-theme=thor] .hero h1{font-size:clamp(36px,7.4vw,68px)}
@@ -84,11 +103,11 @@ h1,h2,.t,.hud{font-family:var(--display);font-weight:700;line-height:1.05}
 .next b{display:block;font-family:var(--display);font-size:24px;margin:2px 0;color:#fff}
 .next span{font-size:14px;color:var(--mute)}
 .core{position:relative;aspect-ratio:1;width:100%;max-width:300px;justify-self:center}
-.core svg{width:100%;height:100%;overflow:visible}
+.core svg:not(.bud){width:100%;height:100%;overflow:visible}
 .core .ctr{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
 .core .pc{font-family:var(--display);font-size:clamp(40px,8vw,60px);font-weight:700;color:#fff;text-shadow:0 0 18px var(--glow)}
 .core .sub{font-size:13px;color:var(--glow);font-family:var(--display)}
-.core.pulse svg{animation:pulse .7s ease}
+.core.pulse svg:not(.bud){animation:pulse .7s ease}
 @keyframes pulse{40%{transform:scale(1.05);filter:brightness(1.6)}}
 .spin{transform-origin:150px 150px;animation:spin 30s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -126,18 +145,39 @@ h1,h2,.t,.hud{font-family:var(--display);font-weight:700;line-height:1.05}
         <circle cx="150" cy="150" r="66" fill="none" style="stroke:color-mix(in srgb,var(--glow) 50%,transparent)" stroke-width="1.5"/>
       </svg>
       <div class="ctr"><div class="pc" id="pc">0%</div><div class="sub" id="cnt">0 / 63 titoli</div></div>
+      <svg class="bud" viewBox="0 0 120 152" aria-hidden="true">
+        <g class="sway">
+          <path d="M52 116C50 100 50 92 52 82H68C70 92 70 100 68 116Z" fill="#a8744a"/>
+          <path d="M53 96C44 94 37 98 32 104" fill="none" stroke="#a8744a" stroke-width="6" stroke-linecap="round"/>
+          <path d="M33 104C24 100 20 106 20 113 28 114 33 111 33 104Z" fill="#a9d86e"/>
+          <g class="arm"><path d="M67 95C77 94 84 88 88 79" fill="none" stroke="#a8744a" stroke-width="6" stroke-linecap="round"/><path d="M88 80C82 71 87 64 95 61 99 70 97 77 88 80Z" fill="#a9d86e"/></g>
+          <path d="M47 27C46 16 38 12 31 13 32 23 38 28 47 27Z" fill="#8cc653"/>
+          <path d="M60 24C54 14 58 5 66 0 73 9 70 19 60 24Z" fill="#b9e57f"/>
+          <path d="M31 62C27 42 33 31 41 32 43 23 50 22 54 27 58 19 66 20 68 27 74 21 81 25 80 33 89 33 93 45 89 62 87 80 76 88 60 88S33 80 31 62Z" fill="#c08a5a"/>
+          <path d="M43 38C41 43 41 47 42 50M77 37C79 41 80 44 79 48M60 31V38" fill="none" stroke="#9a673f" stroke-width="2.4" stroke-linecap="round"/>
+          <g class="eyes"><ellipse cx="46" cy="61" rx="8" ry="9.5" fill="#2b1a12"/><ellipse cx="74" cy="61" rx="8" ry="9.5" fill="#2b1a12"/><circle cx="49" cy="57" r="3.2" fill="#fff"/><circle cx="77" cy="57" r="3.2" fill="#fff"/><circle cx="43.500" cy="65" r="1.600" fill="#fff"/><circle cx="71.500" cy="65" r="1.600" fill="#fff"/></g>
+          <ellipse cx="38" cy="73" rx="5" ry="3" fill="#ff9d8f" opacity=".8"/><ellipse cx="82" cy="73" rx="5" ry="3" fill="#ff9d8f" opacity=".8"/>
+          <path d="M54 73C57 78 63 78 66 73" fill="none" stroke="#5a3520" stroke-width="2.600" stroke-linecap="round"/>
+        </g>
+        <path d="M36 118H84L79 146C78 150 75 152 71 152H49C45 152 42 150 41 146Z" fill="#e2805f"/>
+        <rect x="31" y="110" width="58" height="13" rx="6.500" fill="#f29a78"/>
+        <path d="M60 145C52 139 50 134 53 131 56 129 59 131 60 134 61 131 64 129 67 131 70 134 68 139 60 145Z" fill="#fff" opacity=".85"/>
+      </svg>
     </div>
   </div>
 </header>
 
 <style>
-.themes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:20px;font-size:14px;color:var(--mute)}
+.themes{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0 6px;font-size:14px;color:var(--mute)}
+.themes[hidden]{display:none}
+.btn.mn{flex:none;width:46px;padding:0;display:grid;place-items:center}
+.btn.mn[aria-expanded=true]{background:var(--gold);color:var(--onbtn)}
 .themes span{margin-right:4px}
 .themes button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border:1px solid var(--line);border-radius:999px;background:var(--card1);color:var(--ink);font:600 14px "Work Sans",system-ui,sans-serif;cursor:pointer}
 .themes button i{width:22px;height:22px;border-radius:50%;flex:none}
 .themes button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
 .themes button:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
-@media(max-width:640px){.themes{padding-top:14px}.themes span{display:none}.themes button{flex:1;justify-content:center;padding:0 8px;white-space:nowrap}}
+@media(max-width:640px){.themes span{display:none}.themes button{flex:1;justify-content:center;padding:0 8px;white-space:nowrap}}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:20px 0 6px}
 .leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
 .btn{font:700 15px var(--display);min-height:44px;padding:0 18px;border:1px solid var(--gold);background:transparent;color:var(--gold2);cursor:pointer;border-radius:4px}
@@ -145,19 +185,20 @@ h1,h2,.t,.hud{font-family:var(--display);font-weight:700;line-height:1.05}
 .btn:focus-visible,.chk:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
 </style>
 <div class="wrap">
-  <div class="themes" id="themes" role="group" aria-label="Tema">
-    <span>Tema</span>
-    <button type="button" data-t="iron"><i style="background:linear-gradient(135deg,#b3001b 50%,#f2b632 50%)"></i>Iron Man</button>
-    <button type="button" data-t="thor"><i style="background:linear-gradient(135deg,#2c4d86 50%,#dfe9f8 50%)"></i>Thor</button>
-    <button type="button" data-t="groot"><i style="background:linear-gradient(135deg,#7b5430 50%,#93c24c 50%)"></i>Groot</button>
-  </div>
   <div class="tools">
     <div class="leg"><span>🎬 Durante = a metà titoli</span><span>⏭ Dopo = alla fine di tutti i titoli</span></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="btn" id="pick" aria-haspopup="dialog">Scegli le serie</button>
       <button class="btn" id="hide" aria-pressed="false">Nascondi i visti</button>
       <button class="btn" id="reset">Azzera</button>
+      <button class="btn mn" id="menu" aria-expanded="false" aria-controls="themes" aria-label="Menu: scegli il tema"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     </div>
+  </div>
+  <div class="themes" id="themes" role="group" aria-label="Tema" hidden>
+    <span>Tema</span>
+    <button type="button" data-t="iron"><i style="background:linear-gradient(135deg,#b3001b 50%,#f2b632 50%)"></i>Iron Man</button>
+    <button type="button" data-t="thor"><i style="background:linear-gradient(135deg,#2c4d86 50%,#dfe9f8 50%)"></i>Thor</button>
+    <button type="button" data-t="groot"><i style="background:linear-gradient(135deg,#c08a5a 50%,#a9d86e 50%)"></i>Groot</button>
   </div>
 </div>
 
@@ -253,7 +294,7 @@ h1,h2,.t,.hud{font-family:var(--display);font-weight:700;line-height:1.05}
 .dock{display:none}
 @media(max-width:640px){
   .tools{padding-top:14px}.leg{font-size:13px}
-  .btn{flex:1;padding:0 8px;font-size:14px;line-height:1.2}
+  .btn{flex:1;padding:0 6px;font-size:14px;line-height:1.2}
   .tools>div:last-child{width:100%}
   .main{padding:13px 12px;gap:10px}.num{font-size:20px}
   .foot{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
@@ -401,10 +442,10 @@ let theme=document.documentElement.dataset.theme||"iron";
 const TH={
   iron:{tag:"Sistema attivo · protocollo Doomsday",bar:"#1a0006",seg:'<path d="M0-4V4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>'},
   thor:{tag:"Bifrost aperto · rotta per Doomsday",bar:"#101d38",seg:'<path d="M1.6-7-2.6 1H.2L-1.6 7 2.8-1.4H0Z" fill="currentColor"/>'},
-  groot:{tag:"Io sono Groot · strada per Doomsday",bar:"#22330f",seg:'<path d="M0 7C-5 2-4-4 0-8 4-4 5 2 0 7Z" fill="currentColor"/>'}
+  groot:{tag:"Io sono Groot 🌱",bar:"#5d8a4a",seg:'<path d="M0 7C-5 2-4-4 0-8 4-4 5 2 0 7Z" fill="currentColor"/>'}
 };
 // il cerchio ha un segno per ogni titolo mostrato: tacca, fulmine o foglia secondo il tema
-const drawSegs=l=>{segs.innerHTML=l.map((t,i)=>{const a=i/l.length*360;return `<g transform="rotate(${a} 150 150) translate(150 50)" style="color:var(${isDone(t)?(theme==="groot"?"--gold":"--glow"):"--seg"})">${TH[theme].seg}</g>`}).join("")};
+const drawSegs=l=>{segs.innerHTML=l.map((t,i)=>{const a=i/l.length*360;return `<g transform="rotate(${a} 150 150) translate(150 50)" style="color:var(${isDone(t)?(theme==="groot"?"--gold2":"--glow"):"--seg"})">${TH[theme].seg}</g>`}).join("")};
 const card=(t,i)=>{
   const done=isDone(t),id=String(i),n=t.eps?nSeen(t):0,m=t.eps?avg(t):0;
   return `<li class="tk${done?" done":""}${t.last?" final":""}">
@@ -478,7 +519,11 @@ $("dall").addEventListener("click",()=>all(false));
 $("dnone").addEventListener("click",()=>all(true));
 $("dok2").addEventListener("click",()=>dlg.close());
 dlg.addEventListener("click",ev=>{if(ev.target===dlg)dlg.close()});
-// temi
+// temi, nel menu a scomparsa: si chiude ritoccando il pulsante, toccando fuori o con Esc
+const menu=o=>{$("themes").hidden=!o;$("menu").setAttribute("aria-expanded",o)};
+$("menu").addEventListener("click",()=>menu($("themes").hidden));
+document.addEventListener("click",ev=>{if(!ev.target.closest("#themes,#menu"))menu(false)});
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!$("themes").hidden){menu(false);$("menu").focus()}});
 const paint=()=>{
   if(theme==="iron")delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=theme;
   document.querySelector("meta[name=theme-color]").content=TH[theme].bar;$("tag").textContent=TH[theme].tag;
