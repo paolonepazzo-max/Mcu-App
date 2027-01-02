@@ -126,7 +126,7 @@ h1,h2,.t,.hud{font-family:var(--display);font-weight:700;line-height:1.05}
     <div>
       <div class="tag" id="tag">Sistema attivo · protocollo Doomsday</div>
       <h1>Road to Doomsday</h1>
-      <p>39 film e 19 serie Marvel in ordine di uscita, fino ad <strong>Avengers: Doomsday</strong>. Per ognuno: le scene durante e dopo i titoli di coda. Zero spoiler.</p>
+      <p>39 film e 19 serie Marvel in ordine di uscita o della storia, fino ad <strong>Avengers: Doomsday</strong>. Per ognuno: la durata e le scene durante e dopo i titoli di coda. Zero spoiler.</p>
       <div class="next" id="next"></div>
     </div>
     <div class="core" id="core">
@@ -189,6 +189,26 @@ h1,h2,.t,.hud{font-family:var(--display);font-weight:700;line-height:1.05}
 .themes button[aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
 .themes button:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
 @media(max-width:640px){.themes>span{display:none}.themes button{flex:1;justify-content:center;padding:0 8px;white-space:nowrap}.themes #upd{flex:1 0 100%}}
+.seek{display:flex;flex-wrap:wrap;gap:10px;padding-top:20px}
+.q{flex:1 1 260px;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 4px 0 14px;border:1px solid var(--line);border-radius:4px;background:var(--card1);color:var(--mute)}
+.q:focus-within{border-color:var(--glow)}
+.q svg{flex:none}
+.q input{flex:1;height:46px;padding:0;border:0;outline:0;background:none;color:var(--ink);font:16px "Work Sans",system-ui,sans-serif;appearance:none;-webkit-appearance:none}
+.q input::placeholder{color:var(--mute);opacity:1}
+.q input::-webkit-search-cancel-button{display:none}
+.q button{flex:none;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:16px;cursor:pointer}
+.ord{flex:none;display:flex;border:1px solid var(--gold);border-radius:4px;overflow:hidden}
+.ord button{flex:1 0 auto;min-height:46px;padding:0 16px;border:0;background:transparent;color:var(--gold2);font:700 15px var(--display);cursor:pointer}
+.ord button[aria-pressed=true]{background:var(--gold);color:var(--onbtn)}
+.ord button:focus-visible,.q button:focus-visible{outline:2px solid var(--glow);outline-offset:-3px}
+.qn{margin:10px 0 0;font-size:14px;font-weight:600;color:var(--gold2)}
+.qn:empty{display:none}
+.none{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border:1px dashed var(--dash);color:var(--mute)}
+.none .btn{flex:none;padding:0 18px}
+.meta b{font-weight:600;color:var(--ink)}
+@media(max-width:640px){.ord{flex:1 0 100%}}
+:root[data-theme=groot] :is(.q,.ord){border-radius:999px}
+:root[data-theme=groot] .none{border-radius:26px}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:20px 0 6px}
 .leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
 .btn{font:700 15px var(--display);min-height:44px;padding:0 18px;border:1px solid var(--gold);background:transparent;color:var(--gold2);cursor:pointer;border-radius:4px}
@@ -196,6 +216,11 @@ h1,h2,.t,.hud{font-family:var(--display);font-weight:700;line-height:1.05}
 .btn:focus-visible,.chk:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
 </style>
 <div class="wrap">
+  <div class="seek">
+    <div class="q"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.500" cy="8.500" r="5.500"/><path d="M13 13l4.500 4.500"/></svg><input id="q" type="search" placeholder="Cerca film, serie o episodio" aria-label="Cerca film, serie o episodio" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"><button type="button" id="qx" aria-label="Cancella la ricerca" hidden>✕</button></div>
+    <div class="ord" id="ord" role="group" aria-label="Ordine della lista"><button type="button" data-o="uscita">Uscita</button><button type="button" data-o="storia">Cronologico</button></div>
+  </div>
+  <p class="qn" id="qn" role="status"></p>
   <div class="tools">
     <div class="leg"><span>🎬 Durante = a metà titoli</span><span>⏭ Dopo = alla fine di tutti i titoli</span></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -336,84 +361,101 @@ h1,h2,.t,.hud{font-family:var(--display);font-weight:700;line-height:1.05}
 
 <script>
 {
+// Film: [titolo, anno, durata in minuti, fase, scene durante, scene dopo, nota]
 const D=[
-["Iron Man",2008,1,0,1],
-["L'incredibile Hulk",2008,1,0,0],
-["Iron Man 2",2010,1,0,1],
-["Thor",2011,1,0,1],
-["Captain America: Il primo Vendicatore",2011,1,0,1],
-["The Avengers",2012,1,1,1],
-["Iron Man 3",2013,2,0,1],
-["Thor: The Dark World",2013,2,1,1],
-["Captain America: The Winter Soldier",2014,2,1,1],
-["Guardiani della Galassia",2014,2,0,1],
-["Avengers: Age of Ultron",2015,2,1,0],
-["Ant-Man",2015,2,1,1],
-["Captain America: Civil War",2016,3,1,1],
-["Doctor Strange",2016,3,1,1],
-["Guardiani della Galassia Vol. 2",2017,3,4,1],
-["Spider-Man: Homecoming",2017,3,1,1],
-["Thor: Ragnarok",2017,3,1,1],
-["Black Panther",2018,3,1,1],
-["Avengers: Infinity War",2018,3,0,1],
-["Ant-Man and the Wasp",2018,3,1,1],
-["Captain Marvel",2019,3,1,1],
-["Avengers: Endgame",2019,3,0,0,"Nessuna scena, ma ascolta il suono alla fine dei titoli"],
-["Spider-Man: Far From Home",2019,3,1,1],
-["Black Widow",2021,4,0,1],
-["Shang-Chi e la leggenda dei Dieci Anelli",2021,4,1,1],
-["Eternals",2021,4,1,1],
-["Spider-Man: No Way Home",2021,4,1,1],
-["Doctor Strange nel Multiverso della Follia",2022,4,1,1],
-["Thor: Love and Thunder",2022,4,1,1],
-["Black Panther: Wakanda Forever",2022,4,1,0],
-["Ant-Man and the Wasp: Quantumania",2023,5,1,1],
-["Guardiani della Galassia Vol. 3",2023,5,1,1],
-["The Marvels",2023,5,1,0],
-["Deadpool & Wolverine",2024,5,1,1,"A metà titoli c'è un montaggio-tributo, poi una scena alla fine"],
-["Captain America: Brave New World",2025,5,1,0],
-["Thunderbolts*",2025,5,1,1],
-["I Fantastici Quattro: Gli inizi",2025,6,1,1],
-["Spider-Man: Brand New Day",2026,6,0,1],
-["Avengers: Doomsday",2026,6,null,null]
+["Iron Man",2008,126,1,0,1],
+["L'incredibile Hulk",2008,112,1,0,0],
+["Iron Man 2",2010,124,1,0,1],
+["Thor",2011,115,1,0,1],
+["Captain America: Il primo Vendicatore",2011,124,1,0,1],
+["The Avengers",2012,143,1,1,1],
+["Iron Man 3",2013,130,2,0,1],
+["Thor: The Dark World",2013,112,2,1,1],
+["Captain America: The Winter Soldier",2014,136,2,1,1],
+["Guardiani della Galassia",2014,122,2,0,1],
+["Avengers: Age of Ultron",2015,141,2,1,0],
+["Ant-Man",2015,117,2,1,1],
+["Captain America: Civil War",2016,147,3,1,1],
+["Doctor Strange",2016,115,3,1,1],
+["Guardiani della Galassia Vol. 2",2017,137,3,4,1],
+["Spider-Man: Homecoming",2017,133,3,1,1],
+["Thor: Ragnarok",2017,130,3,1,1],
+["Black Panther",2018,134,3,1,1],
+["Avengers: Infinity War",2018,149,3,0,1],
+["Ant-Man and the Wasp",2018,118,3,1,1],
+["Captain Marvel",2019,124,3,1,1],
+["Avengers: Endgame",2019,181,3,0,0,"Nessuna scena, ma ascolta il suono alla fine dei titoli"],
+["Spider-Man: Far From Home",2019,129,3,1,1],
+["Black Widow",2021,134,4,0,1],
+["Shang-Chi e la leggenda dei Dieci Anelli",2021,132,4,1,1],
+["Eternals",2021,156,4,1,1],
+["Spider-Man: No Way Home",2021,148,4,1,1],
+["Doctor Strange nel Multiverso della Follia",2022,126,4,1,1],
+["Thor: Love and Thunder",2022,119,4,1,1],
+["Black Panther: Wakanda Forever",2022,161,4,1,0],
+["Ant-Man and the Wasp: Quantumania",2023,125,5,1,1],
+["Guardiani della Galassia Vol. 3",2023,150,5,1,1],
+["The Marvels",2023,105,5,1,0],
+["Deadpool & Wolverine",2024,128,5,1,1,"A metà titoli c'è un montaggio-tributo, poi una scena alla fine"],
+["Captain America: Brave New World",2025,118,5,1,0],
+["Thunderbolts*",2025,127,5,1,1],
+["I Fantastici Quattro: Gli inizi",2025,115,6,1,1],
+["Spider-Man: Brand New Day",2026,144,6,0,1],
+["Avengers: Doomsday",2026,150,6,null,null]
 ];
-// Serie: [titolo, stagione (0 = unica), anno, fase, film dopo cui esce, episodi, scene {episodio:[durante, dopo]}]
+// Serie: [titolo, stagione (0 = unica), anno, fase, film dopo cui esce, episodi, minuti di ogni episodio, scene {episodio:[durante, dopo]}]
 const NW="Spider-Man: No Way Home";
 const SR=[
-["WandaVision",0,2021,4,"Spider-Man: Far From Home",["Girato davanti a un pubblico in studio","Non cambiare canale","Ora a colori","Interrompiamo questo programma","In questo episodio molto speciale","Nuovissimo Halloween spaventacolare!","Infrangere la quarta parete","Negli episodi precedenti","Finale della serie"],{7:[1,0],8:[1,0],9:[1,1]}],
-["The Falcon and the Winter Soldier",0,2021,4,"Spider-Man: Far From Home",["Il nuovo ordine mondiale","L'uomo a stelle e strisce","Power Broker","Il mondo intero ci guarda","Verità","Un mondo, un popolo"],{5:[1,0],6:[1,0]}],
-["Loki",1,2021,4,"Spider-Man: Far From Home",["Gloriosi propositi","La variante","Lamentis","L'evento Nexus","Viaggio nel mistero","Per tutti i tempi. Sempre"],{4:[1,0],6:[1,0]}],
-["What If...?",1,2021,4,"Black Widow",["E se… il Capitano Carter fosse il primo Vendicatore?","E se… T'Challa fosse diventato Star-Lord?","E se… il mondo avesse perso i suoi eroi più potenti?","E se… Dottor Strange avesse perso il cuore invece delle mani?","E se… gli zombie invadessero la Terra?!","E se… Killmonger avesse salvato Tony Stark?","E se… Thor fosse stato figlio unico?","E se… Ultron avesse vinto?","E se… l'Osservatore avesse infranto il proprio giuramento?"],{9:[1,0]}],
-["Hawkeye",0,2021,4,"Eternals",["Mai incontrare i propri eroi","Nascondino","Eco","Siamo partner, no?","Ronin","Buon Natale a me!"],{6:[0,1]}],
-["Moon Knight",0,2022,4,NW,["Il dilemma del pesce rosso","Evoca il costume","Un tipo amichevole","La Tomba","Asylum","Dèi e Mostri"],{6:[1,0]}],
-["Ms. Marvel",0,2022,4,"Doctor Strange nel Multiverso della Follia",["Generation Why","Crushed","Destined","Seeing Red","Time and Again","No Normal"],{1:[1,0],6:[1,0]}],
-["I Am Groot",1,2022,4,"Thor: Love and Thunder",["I primi passi di Groot","Il piccoletto","Il passatempo di Groot","Groot fa il bagno","Magnum Opus"],{5:[0,1]}],
-["She-Hulk: Attorney at Law",0,2022,4,"Thor: Love and Thunder",["Un normale livello di rabbia","Super Giurisprudenza","Il Popolo contro Emil Blonsky","Questa non è vera magia?","Verde e single","Jennifer e basta","Il ritiro","Abiti e costumi","Chi è la protagonista?"],{1:[1,0],2:[1,0],3:[1,0],4:[1,0],9:[1,0]}],
-["Secret Invasion",0,2023,5,"Guardiani della Galassia Vol. 3",["Resurrezione","Promesse","Tradito","Amato","Raccolta","Casa"],{}],
-["I Am Groot",2,2023,5,"Guardiani della Galassia Vol. 3",["Vuoi essere il mio Groot?","Nasi di Groot in giro","Groot sulla neve","La dolce delizia di Groot","Groot e la Grande Profezia"],{3:[0,1]}],
-["Loki",2,2023,5,"Guardiani della Galassia Vol. 3",["Ouroboros","Breaking Brad","1893","Il cuore della TVA","Fanta/Scienza","Gloriosi propositi"],{1:[1,0]}],
-["What If...?",2,2023,5,"The Marvels",["E se… Nebula si fosse unita alla Nova Corps?","E se… Peter Quill avesse attaccato gli Eroi più Potenti della Terra?","E se… Happy Hogan avesse salvato il Natale?","E se… Iron Man avesse incontrato il Gran Maestro?","E se… Captain Carter avesse affrontato l'Hydra Stomper?","E se… Kahhori avesse rimodellato il mondo?","E se… Hela avesse trovato i Dieci Anelli?","E se… gli Avengers si fossero uniti nel 1602?","E se… lo Strange Supremo fosse intervenuto?"],{4:[1,0]}],
-["Echo",0,2024,5,"The Marvels",["Chafa","Lowak","Tuklo","Taloa","Maya"],{5:[1,0]}],
-["Agatha All Along",0,2024,5,"Deadpool & Wolverine",["Se il cattivo e il buono fuori cercherai","Il cerchio è unito al fato / Il passaggio è spalancato","Ho mille prove / Sfide nuove","E se ti perdo / Canto il mio ricordo","Notti nere / Ma aumenta il mio potere","Sul famiglio puoi contare","Cammino con la morte","Seguimi perché / La tua Gloria attende te","La Madre è in mezzo a noi"],{}],
-["What If...?",3,2024,5,"Deadpool & Wolverine",["E se… Hulk avesse combattuto contro i Mech Avengers?","E se… Agatha fosse andata a Hollywood?","E se… Red Guardian avesse fermato il Soldato d'Inverno?","E se… Howard il Papero avesse messo su famiglia?","E se… l'Emersione avesse distrutto la Terra?","E se… 1872?","E se… l'Osservatore fosse scomparso?","E se… e se?"],{}],
-["Il vostro amichevole Spider-Man di quartiere",0,2025,5,"Deadpool & Wolverine",["Amazing Fantasy","La fortuna dei Parker","Crisi d'identità segreta","Andando alla grande","L'Unicorno scatenato!","Duello con il diavolo","L'ascesa dello Scorpione","Ragnatela ingarbugliata","Eroe o minaccia","Se è scritto nel destino…"],{}],
-["Daredevil: Rinascita",1,2025,5,"Captain America: Brave New World",["Mezz'ora di Paradiso","Immagine Pubblica","Il Vuoto della Sua Mano","Sic Semper Systema","Con gli Interessi","Forza Eccessiva","L'Arte è Arte","L'Isola Felice","Dritto all'Inferno"],{9:[0,1]}],
-["Ironheart",0,2025,5,"Thunderbolts*",["Portami a casa","C'è la vera Natalie, prego?","Siamo in pericolo, amica mia","Magia Cattiva","Il Karma è un Glitch","Il Passato è Passato"],{6:[0,1]}],
-["Eyes of Wakanda",0,2025,6,"I Fantastici Quattro: Gli inizi",["Nella Tana del Leone","Leggende e Menzogne","Artefatti Smarriti","L'Ultima Pantera"],{}],
-["Marvel Zombies",0,2025,6,"I Fantastici Quattro: Gli inizi",["Episodio 1","Episodio 2","Episodio 3","Episodio 4"],{}],
-["Wonder Man",0,2026,6,"I Fantastici Quattro: Gli inizi",["Matinée","Self-Tape","Pacoima","Doorman","Il video","Callback","Kathy Friedman","Yucca Valley"],{}],
-["Daredevil: Rinascita",2,2026,6,"I Fantastici Quattro: Gli inizi",["La Northern Star","Il tutto per Tutto","La Bilancia e La Spada","Senza Regole","Il Grande Disegno","Requiem","La Ripugnante Oscurità","La Croce del Sud"],{}],
-["VisionQuest",0,2026,6,"Spider-Man: Brand New Day",["Senza vincoli","Teseo","Reboot","Malware","Firewall","Stallo","Sacrificio","Per sempre"],{8:[2,0]}]
+["WandaVision",0,2021,4,"Spider-Man: Far From Home",["Girato davanti a un pubblico in studio","Non cambiare canale","Ora a colori","Interrompiamo questo programma","In questo episodio molto speciale","Nuovissimo Halloween spaventacolare!","Infrangere la quarta parete","Negli episodi precedenti","Finale della serie"],[27,34,30,33,38,35,35,43,47],{7:[1,0],8:[1,0],9:[1,1]}],
+["The Falcon and the Winter Soldier",0,2021,4,"Spider-Man: Far From Home",["Il nuovo ordine mondiale","L'uomo a stelle e strisce","Power Broker","Il mondo intero ci guarda","Verità","Un mondo, un popolo"],[47,47,51,51,57,49],{5:[1,0],6:[1,0]}],
+["Loki",1,2021,4,"Spider-Man: Far From Home",["Gloriosi propositi","La variante","Lamentis","L'evento Nexus","Viaggio nel mistero","Per tutti i tempi. Sempre"],[50,53,41,48,49,45],{4:[1,0],6:[1,0]}],
+["What If...?",1,2021,4,"Black Widow",["E se… il Capitano Carter fosse il primo Vendicatore?","E se… T'Challa fosse diventato Star-Lord?","E se… il mondo avesse perso i suoi eroi più potenti?","E se… Dottor Strange avesse perso il cuore invece delle mani?","E se… gli zombie invadessero la Terra?!","E se… Killmonger avesse salvato Tony Stark?","E se… Thor fosse stato figlio unico?","E se… Ultron avesse vinto?","E se… l'Osservatore avesse infranto il proprio giuramento?"],[31,32,30,35,30,31,33,28,33],{9:[1,0]}],
+["Hawkeye",0,2021,4,"Eternals",["Mai incontrare i propri eroi","Nascondino","Eco","Siamo partner, no?","Ronin","Buon Natale a me!"],[47,49,44,41,45,62],{6:[0,1]}],
+["Moon Knight",0,2022,4,NW,["Il dilemma del pesce rosso","Evoca il costume","Un tipo amichevole","La Tomba","Asylum","Dèi e Mostri"],[46,51,50,51,47,42],{6:[1,0]}],
+["Ms. Marvel",0,2022,4,"Doctor Strange nel Multiverso della Follia",["Generation Why","Crushed","Destined","Seeing Red","Time and Again","No Normal"],[47,49,45,45,38,47],{1:[1,0],6:[1,0]}],
+["I Am Groot",1,2022,4,"Thor: Love and Thunder",["I primi passi di Groot","Il piccoletto","Il passatempo di Groot","Groot fa il bagno","Magnum Opus"],[4,4,4,4,4],{5:[0,1]}],
+["She-Hulk: Attorney at Law",0,2022,4,"Thor: Love and Thunder",["Un normale livello di rabbia","Super Giurisprudenza","Il Popolo contro Emil Blonsky","Questa non è vera magia?","Verde e single","Jennifer e basta","Il ritiro","Abiti e costumi","Chi è la protagonista?"],[35,28,32,34,29,29,32,34,32],{1:[1,0],2:[1,0],3:[1,0],4:[1,0],9:[1,0]}],
+["Secret Invasion",0,2023,5,"Guardiani della Galassia Vol. 3",["Resurrezione","Promesse","Tradito","Amato","Raccolta","Casa"],[53,56,42,36,37,36],{}],
+["I Am Groot",2,2023,5,"Guardiani della Galassia Vol. 3",["Vuoi essere il mio Groot?","Nasi di Groot in giro","Groot sulla neve","La dolce delizia di Groot","Groot e la Grande Profezia"],[4,4,5,4,6],{3:[0,1]}],
+["Loki",2,2023,5,"Guardiani della Galassia Vol. 3",["Ouroboros","Breaking Brad","1893","Il cuore della TVA","Fanta/Scienza","Gloriosi propositi"],[45,49,54,48,45,56],{1:[1,0]}],
+["What If...?",2,2023,5,"The Marvels",["E se… Nebula si fosse unita alla Nova Corps?","E se… Peter Quill avesse attaccato gli Eroi più Potenti della Terra?","E se… Happy Hogan avesse salvato il Natale?","E se… Iron Man avesse incontrato il Gran Maestro?","E se… Captain Carter avesse affrontato l'Hydra Stomper?","E se… Kahhori avesse rimodellato il mondo?","E se… Hela avesse trovato i Dieci Anelli?","E se… gli Avengers si fossero uniti nel 1602?","E se… lo Strange Supremo fosse intervenuto?"],[29,30,27,32,31,32,29,30,31],{4:[1,0]}],
+["Echo",0,2024,5,"The Marvels",["Chafa","Lowak","Tuklo","Taloa","Maya"],[51,41,44,40,37],{5:[1,0]}],
+["Agatha All Along",0,2024,5,"Deadpool & Wolverine",["Se il cattivo e il buono fuori cercherai","Il cerchio è unito al fato / Il passaggio è spalancato","Ho mille prove / Sfide nuove","E se ti perdo / Canto il mio ricordo","Notti nere / Ma aumenta il mio potere","Sul famiglio puoi contare","Cammino con la morte","Seguimi perché / La tua Gloria attende te","La Madre è in mezzo a noi"],[40,41,37,41,30,47,35,47,39],{}],
+["What If...?",3,2024,5,"Deadpool & Wolverine",["E se… Hulk avesse combattuto contro i Mech Avengers?","E se… Agatha fosse andata a Hollywood?","E se… Red Guardian avesse fermato il Soldato d'Inverno?","E se… Howard il Papero avesse messo su famiglia?","E se… l'Emersione avesse distrutto la Terra?","E se… 1872?","E se… l'Osservatore fosse scomparso?","E se… e se?"],[29,28,30,30,31,30,25,32],{}],
+["Il vostro amichevole Spider-Man di quartiere",0,2025,5,"Deadpool & Wolverine",["Amazing Fantasy","La fortuna dei Parker","Crisi d'identità segreta","Andando alla grande","L'Unicorno scatenato!","Duello con il diavolo","L'ascesa dello Scorpione","Ragnatela ingarbugliata","Eroe o minaccia","Se è scritto nel destino…"],[27,26,28,29,28,28,28,29,28,30],{}],
+["Daredevil: Rinascita",1,2025,5,"Captain America: Brave New World",["Mezz'ora di Paradiso","Immagine Pubblica","Il Vuoto della Sua Mano","Sic Semper Systema","Con gli Interessi","Forza Eccessiva","L'Arte è Arte","L'Isola Felice","Dritto all'Inferno"],[59,47,44,52,40,42,40,49,57],{9:[0,1]}],
+["Ironheart",0,2025,5,"Thunderbolts*",["Portami a casa","C'è la vera Natalie, prego?","Siamo in pericolo, amica mia","Magia Cattiva","Il Karma è un Glitch","Il Passato è Passato"],[41,48,53,50,57,40],{6:[0,1]}],
+["Eyes of Wakanda",0,2025,6,"I Fantastici Quattro: Gli inizi",["Nella Tana del Leone","Leggende e Menzogne","Artefatti Smarriti","L'Ultima Pantera"],[30,29,28,27],{}],
+["Marvel Zombies",0,2025,6,"I Fantastici Quattro: Gli inizi",["Episodio 1","Episodio 2","Episodio 3","Episodio 4"],[35,31,30,29],{}],
+["Wonder Man",0,2026,6,"I Fantastici Quattro: Gli inizi",["Matinée","Self-Tape","Pacoima","Doorman","Il video","Callback","Kathy Friedman","Yucca Valley"],[33,32,32,30,24,34,33,32],{}],
+["Daredevil: Rinascita",2,2026,6,"I Fantastici Quattro: Gli inizi",["La Northern Star","Il tutto per Tutto","La Bilancia e La Spada","Senza Regole","Il Grande Disegno","Requiem","La Ripugnante Oscurità","La Croce del Sud"],[51,46,47,51,50,49,44,51],{}],
+["VisionQuest",0,2026,6,"Spider-Man: Brand New Day",["Senza vincoli","Teseo","Reboot","Malware","Firewall","Stallo","Sacrificio","Per sempre"],[53,45,52,48,46,54,62,69],{8:[2,0]}]
 ];
 // Lista unica in ordine di uscita. La chiave dei film resta il titolo, così i dati già salvati valgono ancora.
-const T=[];
+const T=[],sum=a=>a.reduce((n,x)=>n+x.min,0);
 D.forEach((d,i)=>{
-  T.push({key:d[0],title:d[0],y:d[1],ph:d[2],mid:d[3],post:d[4],note:d[5],num:i+1,last:i===D.length-1});
-  SR.filter(s=>s[4]===d[0]).forEach(([name,n,y,ph,,eps,x])=>{
-    const E=eps.map((title,j)=>{const [mid,post]=x[j+1]||[0,0];return {key:`${name}|${n||1}|${j+1}`,title,n:j+1,mid,post}});
-    T.push({key:`${name}|${n||1}`,series:name,title:n?`${name} · Stagione ${n}`:name,y,ph,eps:E,mid:E.reduce((a,e)=>a+e.mid,0),post:E.reduce((a,e)=>a+e.post,0)});
+  T.push({key:d[0],title:d[0],y:d[1],min:d[2],ph:d[3],mid:d[4],post:d[5],note:d[6],last:i===D.length-1});
+  SR.filter(s=>s[4]===d[0]).forEach(([name,n,y,ph,,eps,mins,x])=>{
+    const E=eps.map((title,j)=>{const [mid,post]=x[j+1]||[0,0];return {key:`${name}|${n||1}|${j+1}`,title,n:j+1,min:mins[j],mid,post}});
+    T.push({key:`${name}|${n||1}`,series:name,title:n?`${name} · Stagione ${n}`:name,y,ph,eps:E,min:sum(E),mid:E.reduce((a,e)=>a+e.mid,0),post:E.reduce((a,e)=>a+e.post,0)});
   });
 });
+// Ordine della storia: segue la cronologia di Disney+. Le ultime uscite e lo Spider-Man animato, che lì mancano, sono messi dove si svolgono.
+// Ogni capitolo: [nome, periodo, colore, testo, chiavi dei titoli]
+const C=[
+["Le origini","Dal 1260 a.C. al 1995","var(--p1)","Molto prima di Iron Man c'erano già guerrieri, soldati e piloti pronti a tutto.",["Eyes of Wakanda|1","Captain America: Il primo Vendicatore","Captain Marvel"]],
+["Nascono gli Avengers","2008 – 2012","var(--p2)","Un'armatura, un martello, un gigante verde. E qualcuno che prova a farne una squadra.",["Iron Man","Iron Man 2","L'incredibile Hulk","Thor","The Avengers"]],
+["Terra e galassia","2013 – 2015","var(--p3)","Gli eroi tornano alle loro vite, mentre nello spazio si forma la banda più improbabile.",["Thor: The Dark World","Iron Man 3","Captain America: The Winter Soldier","Guardiani della Galassia","Guardiani della Galassia Vol. 2","I Am Groot|1","I Am Groot|2","Avengers: Age of Ultron","Ant-Man"]],
+["Eroi divisi","2016 – 2017","var(--p1)","Amicizie messe alla prova, nuovi volti e poteri mai visti.",["Captain America: Civil War","Black Widow","Black Panther","Il vostro amichevole Spider-Man di quartiere|1","Spider-Man: Homecoming","Doctor Strange","Thor: Ragnarok"]],
+["La grande battaglia","Dal 2018","var(--p2)","La minaccia annunciata da anni è arrivata.",["Ant-Man and the Wasp","Avengers: Infinity War","Avengers: Endgame"]],
+["Fuori dal tempo","Altre realtà","var(--p3)","Qui il calendario non vale più: altre linee temporali, altri mondi.",["Loki|1","What If...?|1","Marvel Zombies|1"]],
+["Un mondo nuovo","Dopo Endgame","var(--p1)","Chi resta cerca il suo posto, e una nuova generazione si fa avanti.",["WandaVision|1","Shang-Chi e la leggenda dei Dieci Anelli","The Falcon and the Winter Soldier|1","Spider-Man: Far From Home","Eternals","Spider-Man: No Way Home","Doctor Strange nel Multiverso della Follia","Hawkeye|1","Moon Knight|1","Black Panther: Wakanda Forever","Echo|1","She-Hulk: Attorney at Law|1","Ms. Marvel|1","Thor: Love and Thunder","Ironheart|1"]],
+["Il Multiverso si allarga","Verso una nuova era","var(--p2)","Le realtà si avvicinano e le squadre cambiano.",["Ant-Man and the Wasp: Quantumania","Guardiani della Galassia Vol. 3","Secret Invasion|1","The Marvels","Loki|2","What If...?|2","Deadpool & Wolverine","Agatha All Along|1","What If...?|3"]],
+["Verso Doomsday","L'ultimo tratto","var(--p3)","Gli ultimi pezzi vanno al loro posto.",["Daredevil: Rinascita|1","Captain America: Brave New World","Thunderbolts*","I Fantastici Quattro: Gli inizi","Wonder Man|1","Daredevil: Rinascita|2","Spider-Man: Brand New Day","VisionQuest|1","Avengers: Doomsday"]]
+];
+const TC=C.flatMap((c,i)=>c[4].map(k=>{const t=T.find(x=>x.key===k);t.ch=i;return t}));
+// titoli originali, così la ricerca trova anche quelli
+const EN={"Captain America: Il primo Vendicatore":"The First Avenger","L'incredibile Hulk":"The Incredible Hulk","Guardiani della Galassia":"Guardians of the Galaxy","Guardiani della Galassia Vol. 2":"Guardians of the Galaxy","Guardiani della Galassia Vol. 3":"Guardians of the Galaxy","Shang-Chi e la leggenda dei Dieci Anelli":"Legend of the Ten Rings","Doctor Strange nel Multiverso della Follia":"Multiverse of Madness","I Fantastici Quattro: Gli inizi":"The Fantastic Four 4: First Steps","Daredevil: Rinascita":"Born Again","Il vostro amichevole Spider-Man di quartiere":"Your Friendly Neighborhood Spider-Man"};
 const P={
 1:["2008 – 2012","var(--p1)","Un genio in armatura, un dio caduto dal cielo, un soldato fuori dal suo tempo. Ognuno per conto suo… finché qualcuno decide di riunirli."],
 2:["2013 – 2015","var(--p2)","Dopo la prima grande battaglia niente è più come prima. Si combatte sulla Terra, tra i mondi e fino ai confini della galassia."],
@@ -424,13 +466,15 @@ const P={
 };
 const S={1:["La Saga dell'Infinito","Fasi 1 – 3 · 2008 – 2019","Il primo grande racconto Marvel: dalla nascita degli eroi fino a uno dei finali più epici della storia del cinema."],
 4:["La Saga del Multiverso","Fasi 4 – 6 · 2021 – 2026","Nuovi eroi, realtà parallele e una minaccia che attraversa i mondi. La strada che porta dritta a Doomsday."]};
-const K="rtd-watched-v2",KR="rtd-ratings-v1",KO="rtd-hidden-series-v1",KT="rtd-theme-v1",KM="rtd-series-vote-v1";
-let seen={},rate={},off={},hide=false,next=null;
+const K="rtd-watched-v2",KR="rtd-ratings-v1",KO="rtd-hidden-series-v1",KT="rtd-theme-v1",KM="rtd-series-vote-v1",KC="rtd-order-v1";
+let seen={},rate={},off={},hide=false,next=null,chrono=false,q="";
+try{chrono=localStorage.getItem(KC)==="storia"}catch(e){}
 try{seen=JSON.parse(localStorage.getItem(K)||"null")||{}}catch(e){}
 try{rate=JSON.parse(localStorage.getItem(KR)||"null")||{}}catch(e){}
 try{off=JSON.parse(localStorage.getItem(KO)||"null")||{}}catch(e){}
 // chiede al browser di non cancellare mai questi dati
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+const names=[...new Set(SR.map(s=>s[0]))];
 const $=id=>document.getElementById(id);
 const st=n=>"★".repeat(n)+"☆".repeat(5-n);
 const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -438,7 +482,7 @@ const save=()=>put(K,seen),saveR=()=>put(KR,rate);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nSeen=t=>t.eps.filter(e=>seen[e.key]).length;
 const isDone=t=>t.eps?nSeen(t)===t.eps.length:!!seen[t.key];
-const shown=()=>T.filter(t=>!(t.series&&off[t.series]));
+const shown=()=>(chrono?TC:T).filter(t=>!(t.series&&off[t.series]));
 // film: voto sul titolo; serie: un voto solo, condiviso da tutte le sue stagioni
 const vk=t=>t.series?"serie|"+t.series:t.key;
 const started=t=>t.series?T.some(x=>x.series===t.series&&nSeen(x)):!!seen[t.key];
@@ -451,6 +495,14 @@ try{if(!localStorage.getItem(KM)){
   });
   saveR();localStorage.setItem(KM,"1");
 }}catch(e){}
+const dur=m=>m<60?m+" min":`${Math.floor(m/60)} h${m%60?` ${m%60} min`:""}`;
+// durata di tutta la serie, sommando le stagioni
+const whole=name=>{const a=T.filter(t=>t.series===name);return {n:a.length,min:sum(a)}};
+// ricerca: senza maiuscole, accenti e punteggiatura; ogni parola scritta deve esserci
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/['’.]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const has=s=>{const h=norm(s);return q.split(" ").every(w=>h.includes(w))};
+const hitT=t=>has(`${t.title} ${EN[t.series||t.title]||""} ${t.y}`);
+const hitE=t=>t.eps?t.eps.filter(e=>has(`${t.title} ${e.title}`)):[];
 const count=(l)=>{const f=l.filter(t=>!t.eps).length,s=l.length-f;return `${f} film`+(s?` · ${s} ${s>1?"stagioni":"stagione"} di serie`:"")};
 // id = posizione nella lista, più l'episodio per le serie: "12" oppure "12-3"
 const at=id=>{const [i,j]=id.split("-");return j===undefined?T[i]:T[i].eps[j]};
@@ -469,16 +521,16 @@ const TH={
 };
 // il cerchio ha un segno per ogni titolo mostrato: tacca, fulmine o foglia secondo il tema
 const drawSegs=l=>{segs.innerHTML=l.map((t,i)=>{const a=i/l.length*360;return `<g transform="rotate(${a} 150 150) translate(150 50)" style="color:var(${isDone(t)?(theme==="groot"?"--gold2":"--glow"):"--seg"})">${TH[theme].seg}</g>`}).join("")};
-const card=(t,i)=>{
-  const done=isDone(t),id=String(i),n=t.eps?nSeen(t):0;
+const card=(t,i,num,only)=>{
+  const done=isDone(t),id=String(i),n=t.eps?nSeen(t):0,w=t.eps&&whole(t.series);
   return `<li class="tk${done?" done":""}${t.last?" final":""}">
       <div class="main"><input type="checkbox" class="chk" id="f${id}" data-id="${id}" ${done?"checked":""}${n&&!done?" data-part":""} aria-label="${t.eps?"Vista tutta":"Visto"}: ${esc(t.title)}">
-        <span class="num${t.eps?" tv":""}" aria-hidden="true">${t.eps?"TV":String(t.num).padStart(2,"0")}</span>
+        <span class="num${t.eps?" tv":""}" aria-hidden="true">${t.eps?"TV":String(num).padStart(2,"0")}</span>
         <div class="body"><label class="lbl" for="f${id}"><h2 class="t">${esc(t.title)}${t.last?'<span class="badge">Finale</span>':""}</h2>
-        <div class="meta">${t.y}${t.eps?` · ${t.eps.length} episodi`:""}</div><div class="tip">${esc(tip(t))}</div></label>${started(t)?stars(id,t):""}${t.eps?`<button type="button" class="hs" data-s="${esc(t.series)}">Nascondi questa serie</button>`:""}</div></div>
+        <div class="meta">${t.y}${t.eps?` · ${t.eps.length} episodi`:""} · <b>${dur(t.min)}</b>${w&&w.n>1?`<br>Tutta la serie: ${w.n} stagioni · <b>${dur(w.min)}</b>`:""}</div><div class="tip">${esc(tip(t))}</div></label>${started(t)?stars(id,t):""}${t.eps?`<button type="button" class="hs" data-s="${esc(t.series)}">Nascondi questa serie</button>`:""}</div></div>
       <div class="stub">${sc(t.mid,"🎬 Durante")}${sc(t.post,"⏭ Dopo")}</div>${t.eps?`
-      <details class="eps" data-k="${esc(t.key)}"${open.has(t.key)?" open":""}><summary>Episodi<span>${n} / ${t.eps.length} visti</span></summary><ol>${t.eps.map((e,j)=>{const v=!!seen[e.key],ei=id+"-"+j;return `
-        <li class="ep${v?" done":""}"><input type="checkbox" class="chk" id="f${ei}" data-id="${ei}" ${v?"checked":""} aria-label="Visto: episodio ${e.n}, ${esc(e.title)}"><span class="en" aria-hidden="true">${e.n}</span><div class="body"><label class="lbl" for="f${ei}"><div class="et">${esc(e.title)}</div><div class="tip${e.mid||e.post?" yes":""}">${epTip(e)}</div></label></div></li>`}).join("")}</ol></details>`:""}</li>`;
+      <details class="eps" data-k="${esc(t.key)}"${only?" data-auto":""}${only||open.has(t.key)?" open":""}><summary>${only?"Episodi trovati":"Episodi"}<span>${n} / ${t.eps.length} visti</span></summary><ol>${t.eps.map((e,j)=>{if(only&&!only.includes(e))return "";const v=!!seen[e.key],ei=id+"-"+j;return `
+        <li class="ep${v?" done":""}"><input type="checkbox" class="chk" id="f${ei}" data-id="${ei}" ${v?"checked":""} aria-label="Visto: episodio ${e.n}, ${esc(e.title)}"><span class="en" aria-hidden="true">${e.n}</span><div class="body"><label class="lbl" for="f${ei}"><div class="et">${esc(e.title)}</div><div class="tip${e.mid||e.post?" yes":""}"><b>${dur(e.min)}</b> · ${epTip(e)}</div></label></div></li>`}).join("")}</ol></details>`:""}</li>`;
 };
 const board=(el,title,rows)=>{el.hidden=!rows.length;el.innerHTML=rows.length?`<div class="hud">Classifica personale</div><h2>${title}</h2><ol>${rows.map((r,j)=>`<li><span>${j+1}. ${esc(r[0])}</span><b>${r[1]}</b></li>`).join("")}</ol>`:""};
 // serie nascoste, nel menu: ognuna con il suo "Mostra"
@@ -487,14 +539,29 @@ const drawHidden=()=>{const h=names.filter(x=>off[x]),el=$("hid");el.hidden=!h.l
 function render(){
   drawHidden();
   const L=shown(),foc=document.activeElement&&list.contains(document.activeElement)?document.activeElement.id:"";
-  let html="",sg0=0,ph0=0;
-  L.forEach(t=>{
-    const ph=t.ph,sg=ph<=3?1:4;
-    if(sg!==sg0){sg0=sg;html+=`<li class="saga"><div class="k">${S[sg][1]} · ${count(L.filter(x=>(x.ph<=3?1:4)===sg))}</div><h2>${S[sg][0]}</h2><p>${S[sg][2]}</p></li>`}
-    if(ph!==ph0){ph0=ph;const it=L.filter(x=>x.ph===ph),tot=it.length,v=it.filter(isDone).length;
-      html+=`<li class="ph" style="--c:${P[ph][1]}"><span class="big" aria-hidden="true">0${ph}</span><div class="k">${P[ph][0]} · ${count(it)}</div><h2>Fase ${ph}</h2><p>${P[ph][2]}</p><div class="pp"><div class="bar"><i style="width:${v/tot*100}%"></i></div><span>${v===tot?"Fase completata ✓":v+" / "+tot+" visti"}</span></div></li>`}
-    if(!(hide&&isDone(t)))html+=card(t,T.indexOf(t));
-  });
+  const films=L.filter(t=>!t.eps),num=t=>films.indexOf(t)+1,put1=(t,only)=>{html+=card(t,T.indexOf(t),num(t),only)};
+  const head=(big,k,h,p,c,it)=>{const v=it.filter(isDone).length,tot=it.length;
+    html+=`<li class="ph" style="--c:${c}"><span class="big" aria-hidden="true">0${big}</span><div class="k">${k} · ${count(it)}</div><h2>${h}</h2><p>${p}</p><div class="pp"><div class="bar"><i style="width:${v/tot*100}%"></i></div><span>${v===tot?`${chrono?"Capitolo completato":"Fase completata"} ✓`:v+" / "+tot+" visti"}</span></div></li>`};
+  let html="",sg0=0,ph0=-1,found=0;
+  if(q){
+    // la ricerca guarda anche tra i visti; se il titolo non corrisponde mostra solo gli episodi trovati
+    L.forEach(t=>{if(hitT(t)){found++;put1(t)}else{const e=hitE(t);if(e.length){found++;put1(t,e)}}});
+    const h=names.filter(x=>off[x]&&T.some(t=>t.series===x&&(hitT(t)||hitE(t).length)));
+    html+=h.map(x=>`<li class="none"><span>${esc(x)} è tra le serie nascoste</span><button type="button" class="btn" data-unhide="${esc(x)}">Mostra</button></li>`).join("");
+    if(!found&&!h.length)html=`<li class="none"><span>Nessun titolo trovato. Prova con una parola sola.</span></li>`;
+  }else{
+    if(chrono)html+=`<li class="saga"><div class="k">${count(L)}</div><h2>La storia in ordine</h2><p>Dal fatto più antico al più recente. Se è la tua prima volta, l'ordine di uscita rovina meno sorprese.</p></li>`;
+    L.forEach(t=>{
+      if(chrono){if(t.ch!==ph0){ph0=t.ch;const c=C[ph0];head(ph0+1,c[1],c[0],c[3],c[2],L.filter(x=>x.ch===ph0))}}
+      else{
+        const ph=t.ph,sg=ph<=3?1:4;
+        if(sg!==sg0){sg0=sg;html+=`<li class="saga"><div class="k">${S[sg][1]} · ${count(L.filter(x=>(x.ph<=3?1:4)===sg))}</div><h2>${S[sg][0]}</h2><p>${S[sg][2]}</p></li>`}
+        if(ph!==ph0){ph0=ph;head(ph,P[ph][0],"Fase "+ph,P[ph][2],P[ph][1],L.filter(x=>x.ph===ph))}
+      }
+      if(!(hide&&isDone(t)))put1(t);
+    });
+  }
+  $("qn").textContent=q?(found===1?"1 titolo trovato":found+" titoli trovati"):"";
   list.innerHTML=html;
   list.querySelectorAll("[data-part]").forEach(c=>c.indeterminate=true);
   if(foc&&$(foc))$(foc).focus({preventScroll:true});
@@ -509,7 +576,7 @@ function render(){
   drawSegs(L);
   const t=L.find(x=>!isDone(x)),j=t&&t.eps?t.eps.findIndex(e=>!seen[e.key]):-1,e=j<0?null:t.eps[j];
   next=t?{t,x:e||t,id:T.indexOf(t)+(e?"-"+j:"")}:null;
-  const k=!t?"Missione compiuta":`Prossima missione · ${e?`${t.title}, episodio ${e.n}`:"film "+String(t.num).padStart(2,"0")}`;
+  const k=!t?"Missione compiuta":`Prossima missione · ${e?`${t.title}, episodio ${e.n}`:"film "+String(num(t)).padStart(2,"0")}`;
   $("dk").textContent=k;
   $("dt").textContent=t?next.x.title:"Pronti per Doomsday!";
   $("dok").disabled=!t;
@@ -519,6 +586,8 @@ const pulse=()=>{core.classList.remove("pulse");void core.offsetWidth;core.class
 const mark=(x,on)=>{(x.eps||[x]).forEach(e=>{if(on)seen[e.key]=1;else delete seen[e.key]});if(on)pulse();save();render()};
 const setOff=(name,h)=>{if(h)off[name]=1;else delete off[name];put(KO,off);render()};
 list.addEventListener("click",ev=>{
+  const u=ev.target.closest("[data-unhide]");
+  if(u){setOff(u.dataset.unhide,false);label();return}
   const h=ev.target.closest(".hs");
   if(h){const b=$("pick");setOff(h.dataset.s,true);b.textContent="Serie nascosta ✓";clearTimeout(b.tm);b.tm=setTimeout(()=>label(),2500);return}
   const s=ev.target.closest(".star");if(!s)return;
@@ -526,17 +595,25 @@ list.addEventListener("click",ev=>{
   const nb=document.querySelector(`.star[data-id="${id}"][data-v="${v}"]`);if(nb)nb.focus({preventScroll:true})});
 list.addEventListener("change",ev=>{const c=ev.target.closest(".chk");if(c)mark(at(c.dataset.id),c.checked)});
 // "toggle" non risale il DOM: va ascoltato in cattura
-list.addEventListener("toggle",ev=>{const d=ev.target;if(!d.isConnected||!d.dataset.k)return;if(d.open)open.add(d.dataset.k);else open.delete(d.dataset.k)},true);
+list.addEventListener("toggle",ev=>{const d=ev.target;if(!d.isConnected||!d.dataset.k||"auto" in d.dataset)return;if(d.open)open.add(d.dataset.k);else open.delete(d.dataset.k)},true);
 $("dok").addEventListener("click",()=>{if(next)mark(next.x,true)});
-$("dgo").addEventListener("click",()=>{if(!next)return;const el=$("f"+next.id);if(!el)return;const d=el.closest("details");if(d)d.open=true;const c=el.closest(".ep")||el.closest(".tk");c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash")});
+$("dgo").addEventListener("click",()=>{if(!next)return;if(q)find("");const el=$("f"+next.id);if(!el)return;const d=el.closest("details");if(d)d.open=true;const c=el.closest(".ep")||el.closest(".tk");c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash")});
+// ricerca e ordine della lista
+const qi=$("q"),find=v=>{if(!v)qi.value="";$("qx").hidden=!v;q=norm(v);render()};
+qi.addEventListener("input",()=>find(qi.value));
+qi.addEventListener("keydown",ev=>{if(ev.key==="Enter")qi.blur();else if(ev.key==="Escape")find("")});
+$("qx").addEventListener("click",()=>{find("");qi.focus()});
+const ord=()=>document.querySelectorAll("#ord button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.o==="storia")===chrono));
+$("ord").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;chrono=b.dataset.o==="storia";try{localStorage.setItem(KC,b.dataset.o)}catch(e){}ord();render()});
+ord();
 const hb=$("hide");
 hb.addEventListener("click",()=>{hide=!hide;hb.setAttribute("aria-pressed",hide);hb.textContent=hide?"Mostra tutti":"Nascondi i visti";render()});
 const rb=$("reset");let arm=false,tm;
 rb.addEventListener("click",()=>{if(!arm){arm=true;rb.textContent="Sicuro? Tocca ancora";tm=setTimeout(()=>{arm=false;rb.textContent="Azzera"},3000);return}clearTimeout(tm);arm=false;rb.textContent="Azzera";seen={};save();render()});
 // scelta delle serie: una voce per serie, vale per tutte le sue stagioni
-const names=[...new Set(SR.map(s=>s[0]))],dlg=$("dlg");
+const dlg=$("dlg");
 const label=()=>{const n=names.filter(x=>off[x]).length;$("pick").textContent=n?`Scegli le serie (−${n})`:"Scegli le serie"};
-$("dlgl").innerHTML=names.map((x,i)=>{const a=T.filter(t=>t.series===x),n=a.reduce((s,t)=>s+t.eps.length,0);return `<li><label><span>${esc(x)}<small>${a.length>1?a.length+" stagioni · ":""}${n} episodi</small></span><input type="checkbox" role="switch" class="sw" data-i="${i}"></label></li>`}).join("");
+$("dlgl").innerHTML=names.map((x,i)=>{const a=T.filter(t=>t.series===x),n=a.reduce((s,t)=>s+t.eps.length,0);return `<li><label><span>${esc(x)}<small>${a.length>1?a.length+" stagioni · ":""}${n} episodi · ${dur(sum(a))}</small></span><input type="checkbox" role="switch" class="sw" data-i="${i}"></label></li>`}).join("");
 const sync=()=>{dlg.querySelectorAll(".sw").forEach(c=>c.checked=!off[names[c.dataset.i]]);label()};
 $("pick").addEventListener("click",()=>{sync();dlg.showModal()});
 $("dlgl").addEventListener("change",ev=>{setOff(names[ev.target.dataset.i],!ev.target.checked);label()});
